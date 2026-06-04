@@ -1,0 +1,17 @@
+<app-modal [isOpen]="isOpen" [title]="lineToEdit ? 'Editar Línea de Investigación' : 'Añadir Línea de Investigación'" (close)="close.emit()">
+  <form [formGroup]="lineForm" (ngSubmit)="onSubmit()" [class]="theme.form">
+    <div [class]="theme.formBody" class="space-y-4">
+      <div [class]="theme.fieldGroup">
+        <app-label text="Nombre / Título de la Línea" [required]="true"></app-label>
+        <app-input placeholder="Ej. Redes Neuronales Avanzadas y Visión por Computador" formControlName="title"></app-input>
+      </div>
+      <div [class]="theme.fieldGroup">
+        <app-textarea label="Enfoque de la Línea" placeholder="Describe los alcances y temáticas científicas..." formControlName="description"></app-textarea>
+      </div>
+    </div>
+    <div [class]="theme.footerActions">
+      <app-button text="Cancelar" purpose="cancel" (pressed)="close.emit()"></app-button>
+      <app-button [text]="isSubmitting ? 'Guardando...' : 'Guardar Línea'" purpose="save" type="submit" [disabled]="lineForm.invalid || isSubmitting"></app-button>
+    </div>
+  </form>
+</app-modal>

@@ -1,0 +1,99 @@
+<header [class]="theme.navbar">
+  <div [class]="theme.navbarContainer">
+
+    <div [class]="theme.navbarBrandGroup">
+
+      <!-- MÓVIL CERRADO: LOGO + TEXTO -->
+      <button
+        type="button"
+        [class]="theme.mobileLogoButton"
+        (click)="openSidebar(); $event.preventDefault()"
+        aria-label="Abrir menú"
+      >
+        <img
+          src="/images/logo.webp"
+          alt="Logo REASONS"
+          [class]="theme.navbarLogo"
+        >
+
+        <div [class]="theme.mobileBrandInfo">
+          <p [class]="theme.mobileBrandTitle">
+            REASONS
+          </p>
+
+          <p [class]="theme.mobileBrandText">
+            Research in Engineering and Advanced Sustainable Operations, Nature, and Society
+          </p>
+        </div>
+      </button>
+
+      <!-- ESCRITORIO: LOGO + TEXTO -->
+      <div class="hidden lg:flex items-center">
+        <a
+          [routerLink]="'/home/home-page'"
+          class="flex items-center cursor-pointer"
+          aria-label="Inicio"
+        >
+          <img
+            src="/images/logo.webp"
+            alt="Logo REASONS"
+            [class]="theme.navbarLogo"
+          >
+        </a>
+
+        <div [class]="theme.navbarBrandInfo">
+          <p [class]="theme.navbarBrandTitle">
+            REASONS
+          </p>
+
+          <p [class]="theme.navbarBrandText">
+            Research in Engineering and Advanced Sustainable Operations, Nature, and Society
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hidden lg:flex items-center gap-4">
+
+      <nav [class]="theme.navbarMenu">
+        @for (item of menuItems; track item.label) {
+          @if (item.route === 'logout') {
+            <button
+              type="button"
+              [class]="isActive(item.label) ? (theme.navbarLink + ' ' + theme.navbarLinkActive) : theme.navbarLink"
+              (click)="logout(); $event.stopPropagation(); $event.preventDefault()"
+            >
+              {{ item.label }}
+            </button>
+          } @else {
+            <a
+              [routerLink]="item.route"
+              [class]="isActive(item.label) ? (theme.navbarLink + ' ' + theme.navbarLinkActive) : theme.navbarLink"
+              (click)="$event.stopPropagation()"
+            >
+              {{ item.label }}
+            </a>
+          }
+        }
+      </nav>
+
+      <button
+        type="button"
+        [class]="theme.navbarLoginButton"
+        (click)="goToLogin(); $event.preventDefault()"
+      >
+        Iniciar sesión
+      </button>
+
+    </div>
+
+  </div>
+</header>
+
+<app-sidebar
+  [open]="sidebarOpen()"
+  [menuItems]="menuItems"
+  (closeSidebar)="closeSidebar()"
+  (itemClick)="handleMenuAction($event)"
+/>

@@ -1,0 +1,44 @@
+@if (confirmService.config(); as cfg) {
+  <app-modal
+    [isOpen]="true"
+    [title]="cfg.title"
+    sizeClass="max-w-md"
+    (close)="cancel()"
+  >
+    <div [class]="theme.content">
+
+      <div [class]="theme.body">
+
+        <div [class]="theme.iconWrapper + ' ' + getIconClass(cfg.type)">
+          {{ getIcon(cfg.type) }}
+        </div>
+
+        <div [class]="theme.textWrapper">
+          <p [class]="theme.message">
+            {{ cfg.message }}
+          </p>
+        </div>
+
+      </div>
+
+      <div [class]="theme.footer">
+
+        <app-button
+          [text]="cfg.btnCancelText || 'Cancelar'"
+          variant="outline"
+          type="button"
+          (pressed)="cancel()"
+        ></app-button>
+
+        <app-button
+          [text]="cfg.btnOkText || 'Confirmar'"
+          variant="primary"
+          type="button"
+          (pressed)="confirm()"
+        ></app-button>
+
+      </div>
+
+    </div>
+  </app-modal>
+}

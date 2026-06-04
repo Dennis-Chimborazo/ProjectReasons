@@ -1,0 +1,68 @@
+<div [class]="theme.container">
+
+  @if (!isLoading() && memberData(); as member) {
+    <nav [class]="theme.topNav">
+      <button type="button" (click)="goBack()" [class]="theme.btnBack">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Regresar al Directorio
+      </button>
+    </nav>
+
+    <article [class]="theme.profileCard">
+      
+      <header [class]="theme.profileHeader">
+        <div [class]="theme.largeAvatar">
+          <img 
+            [src]="getAvatarPath(member.url_image)" 
+            [alt]="member.name" 
+            [class]="theme.img"
+          />
+        </div>
+        
+        <div [class]="theme.infoMeta">
+          <span [class]="theme.positionBadge">{{ member.position }}</span>
+          <h1 [class]="theme.fullName">
+            {{ member.name }} {{ member.lastname }}
+          </h1>
+          <a [href]="'mailto:' + member.email" [class]="theme.emailLink">
+            {{ member.email }}
+          </a>
+        </div>
+      </header>
+
+      <section [class]="theme.bodySection">
+        <h2 [class]="theme.sectionTitle">Trayectoria Académica e Investigación</h2>
+        
+        <div [class]="theme.bioBox">
+          <p [class]="theme.bioText">
+            {{ member.biography }}
+          </p>
+        </div>
+
+        @if (member.orcid_link) {
+          <div [class]="theme.badgeRow">
+            <a 
+              [href]="member.orcid_link" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              [class]="theme.orcidBadgeButton"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.541 0 .942.428.942.943 0 .54-.401.942-.942.942c-.542 0-.943-.401-.943-.942 0-.515.401-.943.943-.943zm1.107 9.94H6.262V7.127h2.214v7.191zm6.052-4.22c0-2.302-1.921-2.971-3.626-2.971h-2.585v7.191h2.585c2.091 0 3.626-1.166 3.626-3.41c0-1.285-.758-2.362-1.986-2.673c1.373-.311 1.986-1.254 1.986-2.138zm-3.995-1.782h.671c1.171 0 1.921.439 1.921 1.417c0 .956-.75 1.416-1.921 1.416h-.671V8.318zm0 4.148h.739c1.233 0 2.052.487 2.052 1.55c0 1.074-.819 1.564-2.052 1.564h-.739v-3.114z"/>
+              </svg>
+              Verificar Registro en ORCID
+            </a>
+          </div>
+        }
+      </section>
+
+    </article>
+
+  } @else if (isLoading()) {
+    <div [class]="theme.loadingBox">
+      <span [class]="theme.loadingText">ESTABLECIENDO CONEXIÓN CON REASONS...</span>
+    </div>
+  }
+</div>

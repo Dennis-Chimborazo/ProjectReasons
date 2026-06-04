@@ -1,0 +1,137 @@
+<app-modal
+  [isOpen]="isOpen"
+  [title]="articleToEdit ? 'Editar Artículo Científico' : 'Registrar Nuevo Artículo'"
+  sizeClass="w-[96vw] max-w-7xl"
+  (close)="handleClose()"
+>
+  <form
+    *ngIf="articleForm"
+    [formGroup]="articleForm"
+    (ngSubmit)="onSubmit()"
+    [class]="theme.form"
+  >
+
+    <div [class]="theme.formBody">
+      <div [class]="theme.formGrid">
+
+        <div [class]="theme.column">
+          
+          <div [class]="theme.fieldGroup">
+            <app-label text="Título del Artículo" forId="title" [required]="true"></app-label>
+            <app-input
+              id="title"
+              name="title"
+              type="text"
+              placeholder="Ej. Análisis de Algoritmos de Clasificación en Redes Neuronales"
+              formControlName="title"
+              [error]="backendErrors['title'] || (articleForm.get('title')?.touched && articleForm.get('title')?.invalid ? 'El título debe tener al menos 3 caracteres.' : '')"
+            ></app-input>
+          </div>
+
+          <div [class]="theme.fieldGroup">
+            <app-textarea
+              id="members"
+              label="Autores / Investigadores"
+              placeholder="Ej. Dr. Edwin Pruna, Ing. Dalex Guachi..."
+              hint="Separa los autores por comas."
+              formControlName="members"
+              [required]="true"
+              [error]="backendErrors['members'] || (articleForm.get('members')?.touched && articleForm.get('members')?.invalid ? 'Los autores son obligatorios (mínimo 5 caracteres).' : '')"
+            ></app-textarea>
+          </div>
+
+          <div [class]="theme.fieldGroup">
+            <app-textarea
+              id="summary"
+              label="Resumen del Artículo (Summary)"
+              placeholder="Escribe la sinopsis o abstract condensado de la publicación..."
+              formControlName="summary"
+              [required]="true"
+              [error]="backendErrors['summary'] || (articleForm.get('summary')?.touched && articleForm.get('summary')?.invalid ? 'El resumen es obligatorio (mínimo 10 caracteres).' : '')"
+            ></app-textarea>
+          </div>
+          
+        </div>
+
+        <div [class]="theme.column">
+          
+          <div [class]="theme.fieldGroup">
+            <app-textarea
+              id="appointment"
+              label="Cita Bibliográfica / Nombramiento"
+              placeholder="Ej. IEEE Transactions on Pattern Analysis, Vol. 14, 2026."
+              hint="Formato de indexación o cita del artículo."
+              formControlName="appointment"
+              [required]="true"
+              [error]="backendErrors['appointment'] || (articleForm.get('appointment')?.touched && articleForm.get('appointment')?.invalid ? 'La cita bibliográfica es obligatoria.' : '')"
+            ></app-textarea>
+          </div>
+
+          <div [class]="theme.imageArea">
+            <app-label text="Miniatura del Artículo" forId="articleImage"></app-label>
+            <input
+              #fileInput
+              id="articleImage"
+              type="file"
+              accept="image/*"
+              class="hidden"
+              (change)="onFileSelected($event)"
+            />
+
+            <div
+              [class]="imagePreviewUrl ? theme.fileUploadZone + ' ' + theme.fileUploadActive : theme.fileUploadZone + ' ' + theme.fileUploadIdle"
+              (click)="!imagePreviewUrl ? fileInput.click() : null"
+            >
+              <div *ngIf="!imagePreviewUrl" [class]="theme.uploadContent">
+                <div [class]="theme.uploadBadge">Seleccionar archivo</div>
+                <p [class]="theme.uploadText">
+                  <span [class]="theme.uploadLink">Sube una imagen</span> para la portada del artículo.
+                </p>
+                <p [class]="theme.uploadHelp">PNG, JPG o WEBP. Tamaño máximo: 5MB.</p>
+              </div>
+
+              <div
+                *ngIf="imagePreviewUrl"
+                [class]="theme.previewContainer"
+                (click)="$event.stopPropagation()"
+              >
+                <img
+                  [src]="imagePreviewUrl"
+                  alt="Vista previa del artículo"
+                  [class]="theme.previewImage"
+                />
+                <button
+                  type="button"
+                  [class]="theme.btnRemovePreview"
+                  (click)="removeImage()"
+                  aria-label="Eliminar imagen"
+                >
+                  Quitar
+                </button>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+      </div>
+    </div>
+
+    <div [class]="theme.footerActions">
+      <app-button
+        text="Cancelar"
+        purpose="cancel"
+        [disabled]="isSubmitting"
+        (pressed)="handleClose()"
+      ></app-button>
+
+      <app-button
+        [text]="isSubmitting ? 'Guardando...' : articleToEdit ? 'Actualizar Artículo' : 'Crear Artículo'"
+        purpose="save"
+        type="submit"
+        [disabled]="articleForm.invalid || isSubmitting"
+      ></app-button>
+    </div>
+
+  </form>
+</app-modal>

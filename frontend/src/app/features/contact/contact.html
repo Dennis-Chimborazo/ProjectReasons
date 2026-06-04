@@ -1,0 +1,128 @@
+<main [class]="styles.mainWrapper">
+  <div [class]="styles.gridContainer">
+    
+    <div [class]="styles.infoPanel">
+      <div>
+        <h2 [class]="styles.infoTitle">Contáctanos</h2>
+        <p [class]="styles.infoSubtitle">
+          ¿Tienes dudas o deseas colaborar en nuestras líneas de investigación? Déjanos un mensaje y te responderemos lo antes posible.
+        </p>
+
+        <div class="space-y-5">
+          <div [class]="styles.infoItem">
+            <div [class]="styles.infoIconWrapper">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <span [class]="styles.infoItemTitle">Ubicación Central</span>
+              <p [class]="styles.infoItemValue">Av. de Los Chasquis y Av. Río Payamino.<br>Ambato – Ecuador.</p>
+            </div>
+          </div>
+
+          <div [class]="styles.infoItem">
+            <div [class]="styles.infoIconWrapper">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div>
+              <span [class]="styles.infoItemTitle">Correo Electrónico</span>
+              <p [class]="styles.infoItemValue">
+                <a href="mailto:reasons@uta.edu.ec" [class]="styles.infoLink">reasons&#64;uta.edu.ec</a>
+              </p>
+            </div>
+          </div>
+
+          <div [class]="styles.infoItem">
+            <div [class]="styles.infoIconWrapper">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <span [class]="styles.infoItemTitle">Horario de Atención</span>
+              <p [class]="styles.infoItemValue">Lunes a Viernes: 08:00 AM - 17:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div [class]="styles.infoFooter">
+        Facultad de Ingeniería en Sistemas, Electrónica e Industrial.
+      </div>
+
+      <div [class]="styles.decorCircle"></div>
+    </div>
+
+    <div [class]="styles.formPanel" class="col-span-12 lg:col-span-7">
+      <h3 [class]="styles.formTitle">Enviar un mensaje</h3>
+      <p [class]="styles.formSubtitle">Completa los siguientes campos para registrar tu requerimiento en nuestro buzón.</p>
+
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" [class]="styles.formLayout">
+        
+        <div [class]="styles.fieldGroup">
+          <label for="name" [class]="styles.label">Nombre Completo</label>
+          <input
+            id="name"
+            type="text"
+            placeholder="Ej. Juan Pérez"
+            formControlName="name"
+            [class]="styles.input"
+            [class.border-red-500]="isInvalid('name')"
+            [class.bg-red-50\/10]="isInvalid('name')"
+          />
+          @if (isInvalid('name')) {
+            <div [class]="styles.errorText">
+              <i class="fa-solid fa-circle-exclamation"></i> El nombre es obligatorio (Mínimo 2 caracteres).
+            </div>
+          }
+        </div>
+
+        <div [class]="styles.fieldGroup">
+          <label for="email" [class]="styles.label">Correo Electrónico</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="ejemplo&#64;uta.edu.ec"
+            formControlName="email"
+            [class]="styles.input"
+            [class.border-red-500]="isInvalid('email')"
+            [class.bg-red-50\/10]="isInvalid('email')"
+          />
+          @if (isInvalid('email')) {
+            <div [class]="styles.errorText">
+              <i class="fa-solid fa-circle-exclamation"></i> Ingresa un correo electrónico válido.
+            </div>
+          }
+        </div>
+
+        <div [class]="styles.fieldGroup">
+          <label for="messages" [class]="styles.label">Tu Mensaje</label>
+          <textarea
+            id="messages"
+            placeholder="Escribe tu consulta detalladamente aquí..."
+            formControlName="messages"
+            [class]="styles.textarea"
+            [class.border-red-500]="isInvalid('messages')"
+            [class.bg-red-50\/10]="isInvalid('messages')"
+          ></textarea>
+          @if (isInvalid('messages')) {
+            <div [class]="styles.errorText">
+              <i class="fa-solid fa-circle-exclamation"></i> El cuerpo del mensaje es requerido (Mínimo 5 caracteres).
+            </div>
+          }
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="contactForm.invalid || isSubmitting()"
+          [class]="styles.submitBtn"
+        >
+          @if (!isSubmitting()) {
+            <span><i class="fa-solid fa-paper-plane mr-1"></i> Enviar Mensaje</span>
+          } @else {
+            <span class="flex items-center gap-2"><i class="fa-solid fa-circle-notch animate-spin"></i> Procesando...</span>
+          }
+        </button>
+
+      </form>
+    </div>
+
+  </div>
+</main>

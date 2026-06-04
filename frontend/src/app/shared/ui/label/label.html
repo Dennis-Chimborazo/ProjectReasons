@@ -1,0 +1,7 @@
+<label [for]="forId" [class]="ui.label">
+  {{ text }}
+
+  @if (required) {
+    <span class="text-[var(--color-error)]">*</span>
+  }
+</label>

@@ -1,0 +1,58 @@
+<div [class]="theme.layout">
+  <app-sidebar-admin />
+
+  <main [class]="theme.body">
+    <section [class]="theme.bodyContainer">
+      
+      @if (isDashboardRoot()) {
+        <div [class]="theme.welcomeWrapper">
+          
+          <div [class]="theme.welcomeHeader">
+            <span [class]="theme.welcomeBadge">
+              <i class="fa-solid fa-shield-halved"></i> Panel de Control
+            </span>
+            <h1 [class]="theme.welcomeTitle">
+              ¡Bienvenido al Panel de REASONS!
+            </h1>
+            <p [class]="theme.welcomeSubtitle">
+              Research in Engineering and Advanced Sustainable Operations, Nature, and Society.
+              Gestiona el contenido científico, artículos y miembros de nuestro grupo de investigación de forma centralizada.
+            </p>
+          </div>
+
+          <div [class]="theme.gridFeatures">
+            
+            <div [class]="theme.featureCard">
+              <div [class]="theme.featureIcon">
+                <i class="fa-solid fa-newspaper"></i>
+              </div>
+              <h3 [class]="theme.featureTitle">Artículos Científicos</h3>
+              <p [class]="theme.featureText">Redacta, edita y publica las últimas notas y divulgaciones del grupo de ingeniería.</p>
+            </div>
+
+            <div [class]="theme.featureCard">
+              <div [class]="theme.featureIcon">
+                <i class="fa-solid fa-microscope"></i>
+              </div>
+              <h3 [class]="theme.featureTitle">Investigaciones</h3>
+              <p [class]="theme.featureText">Controla las líneas de investigación activas, proyectos del repositorio y sus alcances.</p>
+            </div>
+
+            <div [class]="theme.featureCard">
+              <div [class]="theme.featureIcon">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <h3 [class]="theme.featureTitle">Nuestro Equipo</h3>
+              <p [class]="theme.featureText">Administra los perfiles, cargos y enlaces ORCID de los investigadores adjuntos.</p>
+            </div>
+
+          </div>
+
+        </div>
+      } @else {
+        <router-outlet />
+      }
+
+    </section>
+  </main>
+</div>

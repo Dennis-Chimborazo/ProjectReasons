@@ -1,0 +1,50 @@
+<div [class]="theme.card" (click)="onHandledClick()">
+  
+  <div [class]="theme.imageWrapper">
+    <img 
+      [src]="getCardImage(data().image)" 
+      [alt]="data().title" 
+      [class]="theme.image"
+    />
+  </div>
+
+  <div [class]="theme.content">
+    
+    <div [class]="theme.textGroup">
+      @if (data().subtitle) {
+        <p [class]="theme.subtitle">
+          {{ data().subtitle }}
+        </p>
+      }
+      
+      <h3 [class]="theme.title" [title]="data().title">
+        {{ data().title }}
+      </h3>
+
+      @if (data().description) {
+        <p [class]="theme.description">
+          {{ data().description }}
+        </p>
+      }
+    </div>
+
+    <div [class]="theme.footer">
+      @if (data().date) {
+        <span [class]="theme.dateText">
+          {{ data().date | date:'MMM d, yyyy' }}
+        </span>
+      } @else {
+        <span class="block"></span>
+      }
+
+      <span [class]="theme.actionLink">
+        Leer más
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+        </svg>
+      </span>
+    </div>
+
+  </div>
+
+</div>

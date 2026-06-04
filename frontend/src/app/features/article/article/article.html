@@ -1,0 +1,36 @@
+<div [class]="theme.container">
+  
+  <header [class]="theme.headerSection">
+    <div [class]="theme.headerContent">
+      <h1 [class]="theme.title">Artículos Científicos</h1>
+      <p [class]="theme.subtitle">
+        Explora la producción científica y tecnológica generada por nuestro equipo de investigadores enfocados en el desarrollo sostenible.
+      </p>
+    </div>
+  </header>
+
+  <main [class]="theme.gridWrapper">
+    @for (article of articles(); track article.id) {
+      <app-shared-card
+        [data]="{
+          id: article.id,
+          title: article.title,
+          image: article.url_image,
+          subtitle: article.members,
+          description: article.summary,
+          date: article.createdAt
+        }"
+        (cardClick)="navigateToDetail($event)"
+      />
+    }
+  </main>
+
+  <div #sentinel [class]="theme.scrollSentinel">
+    @if (isLoading()) {
+      <span [class]="theme.loadingText">Cargando más artículos...</span>
+    } @else if (currentPage > totalPages && articles().length > 0) {
+      <span [class]="theme.endText">Fin del catálogo de investigación</span>
+    }
+  </div>
+
+</div>

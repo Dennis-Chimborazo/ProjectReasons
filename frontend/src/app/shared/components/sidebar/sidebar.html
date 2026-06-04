@@ -1,0 +1,49 @@
+@if (open) {
+  <div
+    [class]="theme.sidebarOverlay"
+    (click)="close()"
+  ></div>
+
+  <aside [class]="theme.sidebarPanel">
+
+    <div [class]="theme.sidebarHeader">
+      <img
+        src="/images/logo.webp"
+        alt="Logo REASONS"
+        [class]="theme.sidebarLogo"
+      >
+
+      <button
+        type="button"
+        (click)="close()"
+        [class]="theme.sidebarCloseButton"
+        aria-label="Cerrar menú"
+      >
+        ✕
+      </button>
+    </div>
+
+    <nav [class]="theme.sidebarNav">
+      @for (item of menuItems; track item.label) {
+        @if (item.route !== 'logout') {
+          <button
+            type="button"
+            [class]="theme.sidebarLink"
+            (click)="onItemSelect(item); $event.preventDefault()"
+          >
+            {{ item.label }}
+          </button>
+        }
+      }
+    </nav>
+
+    <button
+      type="button"
+      [class]="theme.sidebarLoginButton"
+      (click)="goToLogin()"
+    >
+      Iniciar sesión
+    </button>
+
+  </aside>
+}

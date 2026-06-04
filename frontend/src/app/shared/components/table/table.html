@@ -1,0 +1,141 @@
+<section [class]="theme.tableSection">
+  <div [class]="theme.scrollWrapper">
+    <table [class]="theme.table">
+      
+      <thead [class]="theme.thead">
+        <tr>
+          @for (col of columns; track col.key) {
+            <th
+              [class]="theme.th"
+              [style.text-align]="col.align || 'left'"
+            >
+              {{ col.label }}
+            </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (isLoading) {
+          <tr>
+            <td
+              [attr.colspan]="columns.length"
+              [class]="theme.loadingOverlay"
+            >
+              <i class="fa-solid fa-spinner animate-spin mr-2"></i>
+              Cargando registros...
+            </td>
+          </tr>
+        } @else {
+
+          @for (row of data; track row['id'] || $index; let rowIndex = $index) {
+            <tr [class]="theme.tr">
+              @for (col of columns; track col.key) {
+                <td
+                  [class]="theme.td"
+                  [style.text-align]="col.align || 'left'"
+                >
+
+                  @if (col.key === 'actions' && showDefaultActions) {
+                    <div [class]="theme.actionsWrapper">
+
+                      <button
+                        type="button"
+                        [class]="theme.btnActionEdit"
+                        (click)="onEdit(row)"
+                        [title]="editTitle"
+                        [attr.aria-label]="editTitle"
+                      >
+                        <span
+                          [class]="theme.icon + ' ' + theme.iconEdit"
+                        ></span>
+                      </button>
+
+                      <button
+                        type="button"
+                        [class]="getStatusButtonClass(row)"
+                        (click)="onToggleStatus(row)"
+                        [title]="getStatusTitle(row)"
+                        [attr.aria-label]="getStatusTitle(row)"
+                      >
+                        <span
+                          [class]="getStatusIconClass(row)"
+                        ></span>
+                      </button>
+
+                    </div>
+                  } @else if (cellTmpl) {
+                    <ng-container
+                      *ngTemplateOutlet="cellTmpl; context: {
+                        $implicit: row[col.key],
+                        row: row,
+                        col: col,
+                        index: rowIndex
+                      }"
+                    >
+                    </ng-container>
+                  } @else {
+                    {{ row[col.key] }}
+                  }
+
+                </td>
+              }
+            </tr>
+          }
+
+          @if (data.length === 0) {
+            <tr>
+              <td
+                [attr.colspan]="columns.length"
+                [class]="theme.emptyText"
+              >
+                {{ emptyMessage }}
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+
+    </table>
+  </div>
+
+  @if (totalItems > 0 && !isLoading) {
+    <div [class]="theme.paginationFooter">
+      
+      <p [class]="theme.paginationInfo">
+        Mostrando
+        <strong>{{ startItemIndex }}</strong>
+        a
+        <strong>{{ endItemIndex }}</strong>
+        de
+        <strong>{{ totalItems }}</strong>
+        registros
+      </p>
+
+      <div [class]="theme.paginationActions">
+        <button
+          type="button"
+          [class]="theme.btnPage"
+          [disabled]="currentPage === 1"
+          (click)="onPrevPage()"
+        >
+          Anterior
+        </button>
+
+        <span [class]="theme.pageIndicator">
+          {{ currentPage }} / {{ totalPages }}
+        </span>
+
+        <button
+          type="button"
+          [class]="theme.btnPage"
+          [disabled]="currentPage === totalPages"
+          (click)="onNextPage()"
+        >
+          Siguiente
+        </button>
+      </div>
+
+    </div>
+  }
+</section>

@@ -1,0 +1,96 @@
+<div class="w-full">
+  <div [class]="theme.tableWrapper">
+    <table [class]="theme.table">
+      <thead [class]="theme.thead">
+        <tr>
+          <th
+            *ngFor="let col of columns"
+            [class]="theme.th"
+          >
+            {{ col.label }}
+          </th>
+        </tr>
+      </thead>
+
+      <tbody [class]="theme.tbody">
+        <tr
+          *ngFor="let item of safeData"
+          [class]="theme.tr"
+        >
+          <td
+            *ngFor="let col of columns"
+            [class]="theme.td"
+          >
+            <ng-container *ngIf="!col.custom">
+              {{ item[col.key] }}
+            </ng-container>
+
+            <ng-container *ngIf="col.custom && customCellTemplate">
+              <ng-container
+                *ngTemplateOutlet="
+                  customCellTemplate;
+                  context: { $implicit: item, column: col.key }
+                "
+              ></ng-container>
+            </ng-container>
+          </td>
+        </tr>
+
+        <tr *ngIf="!hasData">
+          <td
+            [attr.colspan]="columns.length"
+            class="text-center py-8 text-[var(--color-text-muted)] font-medium"
+          >
+            No se encontraron registros disponibles.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div
+    [class]="theme.paginationWrapper"
+    *ngIf="totalItems > 0"
+  >
+    <div [class]="theme.paginationInfo">
+      Mostrando
+      <span class="font-semibold">{{ startItemIndex }}</span>
+      a
+      <span class="font-semibold">{{ endItemIndex }}</span>
+      de
+      <span class="font-semibold">{{ totalItems }}</span>
+      registros
+    </div>
+
+    <nav
+      [class]="theme.paginationNav"
+      aria-label="Pagination"
+    >
+      <button
+        type="button"
+        [class]="theme.pageButton"
+        (click)="prevPage()"
+        [disabled]="currentPage === 1"
+      >
+        Anterior
+      </button>
+
+      <button
+        type="button"
+        [class]="theme.pageButton + ' ' + theme.activePage"
+        disabled
+      >
+        {{ currentPage }} / {{ totalPages }}
+      </button>
+
+      <button
+        type="button"
+        [class]="theme.pageButton"
+        (click)="nextPage()"
+        [disabled]="currentPage === totalPages"
+      >
+        Siguiente
+      </button>
+    </nav>
+  </div>
+</div>

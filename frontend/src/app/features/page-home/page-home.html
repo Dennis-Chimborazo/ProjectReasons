@@ -1,0 +1,84 @@
+<div [class]="theme.container">
+  @if (!isLoading() && groupData(); as data) {
+    
+    <section [class]="theme.heroSection">
+      <img 
+        [src]="getHeroImage(data.url_image)" 
+        alt="REASONS Group Banner" 
+        [class]="theme.heroImage"
+      />
+      <div [class]="theme.heroOverlay"></div>
+      
+      <div [class]="theme.heroContent">
+        <h1 [class]="theme.heroTitle">REASONS</h1>
+        <p [class]="theme.heroSubtitle">
+          Research in Engineering and Advanced Sustainable Operations, Nature, and Society
+        </p>
+      </div>
+    </section>
+
+    <main [class]="theme.mainWrapper">
+      
+      <div [class]="theme.leftColumn">
+        
+        <section [class]="theme.cardSection">
+          <h2 [class]="theme.sectionHeading">Quiénes Somos</h2>
+          <p [class]="theme.bodyText">{{ data.description }}</p>
+        </section>
+
+        <section [class]="theme.cardSection">
+          <h2 [class]="theme.sectionHeading">Objetivo General</h2>
+          <p [class]="theme.bodyText">{{ data.general_objective }}</p>
+        </section>
+
+        <section [class]="theme.cardSection">
+          <h2 [class]="theme.sectionHeading">Objetivos Específicos</h2>
+          <div [class]="theme.objectivesGrid">
+            @for (obj of data.specificObjectives; track obj.id) {
+              @if (obj.is_active) {
+                <div [class]="theme.objectiveItem">
+                  <svg [class]="theme.objectiveIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p [class]="theme.objectiveText">{{ obj.description }}</p>
+                </div>
+              }
+            }
+          </div>
+        </section>
+
+      </div>
+
+      <div [class]="theme.rightColumn">
+        
+        <div [class]="theme.domainBox">
+          <p [class]="theme.domainTitle">Dominio Científico</p>
+          <p [class]="theme.domainText">{{ data.domain }}</p>
+        </div>
+
+        <h2 class="text-xl font-black text-slate-900 tracking-tight mt-2 px-1">
+          Líneas de Investigación
+        </h2>
+
+        @for (line of data.researchLines; track line.id) {
+          @if (line.is_active) {
+            <div [class]="theme.lineCard">
+              <h3 [class]="theme.lineTitle">
+                <span [class]="theme.lineBadge"></span>
+                {{ line.title }}
+              </h3>
+              <p [class]="theme.lineDescription">{{ line.description }}</p>
+            </div>
+          }
+        }
+
+      </div>
+
+    </main>
+
+  } @else if (isLoading()) {
+    <div class="w-full h-[65vh] bg-slate-200 animate-pulse flex items-center justify-center">
+      <span class="text-slate-400 font-bold tracking-widest">CARGANDO REASONS...</span>
+    </div>
+  }
+</div>

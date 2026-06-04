@@ -1,0 +1,126 @@
+<section [class]="theme.container">
+
+  <div [class]="theme.headerSection">
+    <div [class]="theme.topBar">
+      <div [class]="theme.titleWrapper">
+        <h1 [class]="theme.title">Buzón de Contacto</h1>
+        <p [class]="theme.subtitle">
+          Revisa y gestiona los mensajes recibidos desde el formulario web de la plataforma.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-4 grid grid-cols-1 gap-3 md:grid-cols-[1fr_240px]">
+    
+    <input
+      type="text"
+      placeholder="Buscar por remitente, email, mensaje o respuesta..."
+      [value]="search()"
+      (input)="onSearchChange($any($event.target).value)"
+      class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-500"
+    />
+
+    <app-select
+      placeholder="Todos los estados"
+      [options]="statusOptions"
+      [selectedValue]="statusFilter()"
+      (valueChange)="onStatusChange($event)"
+    ></app-select>
+
+  </div>
+
+  <app-table
+    [columns]="columns"
+    [data]="messages()"
+    [isLoading]="isLoading()"
+    [currentPage]="currentPage()"
+    [totalPages]="totalPages()"
+    [totalItems]="totalItems()"
+    [startItemIndex]="startItemIndex()"
+    [endItemIndex]="endItemIndex()"
+    (pageChanged)="onPageChange($event)"
+  >
+    <ng-template #cellTmpl let-value let-row="row" let-col="col" let-index="index">
+      
+      @switch (col.key) {
+        
+        @case ('index') {
+          <span class="font-semibold text-slate-600">
+            {{ startItemIndex() + index }}
+          </span>
+        }
+
+        @case ('name') {
+          <span class="font-semibold text-slate-800 block">{{ row.name }}</span>
+        }
+
+        @case ('email') {
+          <a [href]="'mailto:' + row.email" class="text-slate-600 hover:text-emerald-600 text-sm font-medium hover:underline">
+            {{ row.email }}
+          </a>
+        }
+
+        @case ('messages') {
+          <p class="line-clamp-2 max-w-[320px] text-slate-600 text-xs" [title]="row.messages">
+            {{ row.messages }}
+          </p>
+        }
+
+        @case ('createdAt') {
+          <span class="text-slate-500 text-xs">
+            {{ row.createdAt | date: 'dd/MM/yyyy, hh:mm a' }}
+          </span>
+        }
+
+        @case ('status') {
+          <span [class]="getStatusBadgeClass(row.status)">
+            <span class="w-1.5 h-1.5 rounded-full" [ngClass]="{
+              'bg-emerald-500': row.status === 'respondido',
+              'bg-blue-500': row.status === 'leído',
+              'bg-amber-500': row.status === 'pendiente'
+            }"></span>
+            {{ row.status | titlecase }}
+          </span>
+        }
+
+        @case ('actions') {
+          <div class="flex justify-end gap-2">
+            
+            @if (row.status !== 'respondido') {
+              <button
+                type="button"
+                class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 hover:bg-emerald-600 hover:text-white transition-all duration-200 gap-1"
+                (click)="openReviewModal(row)"
+              >
+                <i class="fa-solid fa-envelope-open"></i> Atender
+              </button>
+            } 
+            
+            @else {
+              <button
+                type="button"
+                class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-100 hover:bg-blue-600 hover:text-white transition-all duration-200 gap-1"
+                (click)="openReviewModal(row)"
+              >
+                <i class="fa-solid fa-eye"></i> Ver
+              </button>
+            }
+
+          </div>
+        }
+      }
+
+    </ng-template>
+  </app-table>
+
+  @if (showFormModal()) {
+    <app-contact-form
+      [isOpen]="showFormModal()"
+      [messageToReview]="selectedMessage()"
+      (close)="closeFormModal()"
+      (savedSuccess)="onMessageUpdated()"
+    />
+  }
+
+</section>

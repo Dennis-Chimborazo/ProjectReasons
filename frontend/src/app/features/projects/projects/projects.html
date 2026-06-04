@@ -1,0 +1,42 @@
+<div [class]="theme.container">
+
+  <header [class]="theme.headerSection">
+    <div [class]="theme.headerContent">
+      <h1 [class]="theme.title">Proyectos de Ingeniería</h1>
+      <p [class]="theme.subtitle">
+        Conoce las iniciativas de base tecnológica y científica orientadas a resolver problemáticas industriales y ambientales del entorno real.
+      </p>
+    </div>
+  </header>
+
+  <main [class]="theme.gridWrapper">
+    @for (project of projects(); track project.id) {
+      <app-shared-card
+        [data]="{
+          id: project.id,
+          title: project.title,
+          image: project.url_image,
+          subtitle: 'Líder: ' + project.members,
+          description: project.description,
+          date: project.createdAt
+        }"
+        (cardClick)="navigateToDetail($event)"
+      />
+    }
+  </main>
+
+  <div #sentinel [class]="theme.scrollSentinel">
+    @if (isLoading()) {
+      <span [class]="theme.loadingText">
+        <svg class="animate-spin h-4 w-4 text-[var(--color-secondary)]" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Sincronizando Proyectos...
+      </span>
+    } @else if (currentPage > totalPages && projects().length > 0) {
+      <span [class]="theme.endText">Fin del Registro de Proyectos</span>
+    }
+  </div>
+
+</div>

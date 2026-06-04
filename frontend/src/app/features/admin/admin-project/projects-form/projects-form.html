@@ -1,0 +1,147 @@
+<app-modal
+  [isOpen]="isOpen"
+  [title]="projectToEdit ? 'Editar Proyecto REASONS' : 'Crear Nuevo Proyecto'"
+  sizeClass="w-[96vw] max-w-7xl"
+  (close)="handleClose()"
+>
+  <form
+    *ngIf="projectForm"
+    [formGroup]="projectForm"
+    (ngSubmit)="onSubmit()"
+    [class]="theme.form"
+  >
+
+    <div [class]="theme.formBody">
+      <div [class]="theme.formGrid">
+
+        <div [class]="theme.column">
+          
+          <div [class]="theme.fieldGroup">
+            <app-label text="Título del Proyecto" forId="title" [required]="true"></app-label>
+            <app-input
+              id="title"
+              name="title"
+              type="text"
+              placeholder="Ej. Sistema de Control de Stock"
+              formControlName="title"
+              [error]="backendErrors['title'] || (projectForm.get('title')?.touched && projectForm.get('title')?.invalid ? 'El título debe tener al menos 3 caracteres.' : '')"
+            ></app-input>
+          </div>
+
+          <div [class]="theme.fieldGroup">
+            <app-textarea
+              id="members"
+              label="Miembros / Investigadores"
+              placeholder="Ej. Dennis Chimborazo, Alex Guachi..."
+              hint="Separa los nombres por comas."
+              formControlName="members"
+              [required]="true"
+              [error]="backendErrors['members'] || (projectForm.get('members')?.touched && projectForm.get('members')?.invalid ? 'Los miembros son obligatorios (mínimo 5 caracteres).' : '')"
+            ></app-textarea>
+          </div>
+
+          <div [class]="theme.fieldGroup">
+            <app-textarea
+              id="description"
+              label="Descripción del Proyecto"
+              placeholder="Escribe un resumen claro de la investigación..."
+              formControlName="description"
+              [required]="true"
+              [error]="backendErrors['description'] || (projectForm.get('description')?.touched && projectForm.get('description')?.invalid ? 'La descripción es obligatoria (mínimo 10 caracteres).' : '')"
+            ></app-textarea>
+          </div>
+          
+        </div>
+
+        <div [class]="theme.column">
+          
+          <div [class]="theme.fieldGroup">
+            <app-textarea
+              id="objetives"
+              label="Objetivos Generales y Específicos"
+              placeholder="Describe el objetivo general y los objetivos específicos..."
+              formControlName="objetives"
+              [required]="true"
+              [error]="backendErrors['objetives'] || (projectForm.get('objetives')?.touched && projectForm.get('objetives')?.invalid ? 'Los objetivos son obligatorios.' : '')"
+            ></app-textarea>
+          </div>
+
+          <div [class]="theme.fieldGroup">
+            <app-textarea
+              id="results"
+              label="Resultados / Conclusiones"
+              placeholder="Describe los productos obtenidos, resultados o conclusiones..."
+              formControlName="results"
+              [required]="true"
+              [error]="backendErrors['results'] || (projectForm.get('results')?.touched && projectForm.get('results')?.invalid ? 'Los resultados son obligatorios.' : '')"
+            ></app-textarea>
+          </div>
+
+          <div [class]="theme.imageArea">
+            <app-label text="Imagen de portada" forId="projectImage"></app-label>
+            <input
+              #fileInput
+              id="projectImage"
+              type="file"
+              accept="image/*"
+              class="hidden"
+              (change)="onFileSelected($event)"
+            />
+
+            <div
+              [class]="imagePreviewUrl ? theme.fileUploadZone + ' ' + theme.fileUploadActive : theme.fileUploadZone + ' ' + theme.fileUploadIdle"
+              (click)="!imagePreviewUrl ? fileInput.click() : null"
+            >
+              <div *ngIf="!imagePreviewUrl" [class]="theme.uploadContent">
+                <div [class]="theme.uploadBadge">Seleccionar archivo</div>
+                <p [class]="theme.uploadText">
+                  <span [class]="theme.uploadLink">Sube una imagen</span> para la portada del proyecto.
+                </p>
+                <p [class]="theme.uploadHelp">PNG, JPG o WEBP. Tamaño máximo: 5MB.</p>
+              </div>
+
+              <div
+                *ngIf="imagePreviewUrl"
+                [class]="theme.previewContainer"
+                (click)="$event.stopPropagation()"
+              >
+                <img
+                  [src]="imagePreviewUrl"
+                  alt="Vista previa del proyecto"
+                  [class]="theme.previewImage"
+                />
+                <button
+                  type="button"
+                  [class]="theme.btnRemovePreview"
+                  (click)="removeImage()"
+                  aria-label="Eliminar imagen"
+                >
+                  Quitar
+                </button>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+      </div>
+    </div>
+
+    <div [class]="theme.footerActions">
+      <app-button
+        text="Cancelar"
+        purpose="cancel"
+        [disabled]="isSubmitting"
+        (pressed)="handleClose()"
+      ></app-button>
+
+      <app-button
+        [text]="isSubmitting ? 'Guardando...' : projectToEdit ? 'Actualizar Proyecto' : 'Crear Proyecto'"
+        purpose="save"
+        type="submit"
+        [disabled]="projectForm.invalid || isSubmitting"
+      ></app-button>
+    </div>
+
+  </form>
+</app-modal>

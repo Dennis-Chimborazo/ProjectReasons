@@ -1,0 +1,149 @@
+<app-modal
+  [isOpen]="isOpen"
+  [title]="infoToEdit ? 'Editar Información General' : 'Configurar Nueva Información'"
+  sizeClass="w-[96vw] max-w-5xl"
+  (close)="handleClose()"
+>
+  <form
+    *ngIf="infoForm"
+    [formGroup]="infoForm"
+    (ngSubmit)="onSubmit()"
+    [class]="theme.form"
+  >
+
+    <div [class]="theme.formBody">
+      <div [class]="theme.formGrid">
+
+        <div [class]="theme.column">
+
+          <div [class]="theme.fieldGroup">
+            <app-label
+              text="Dominio Académico"
+              forId="domain"
+              [required]="true"
+            ></app-label>
+
+            <app-input
+              id="domain"
+              name="domain"
+              type="text"
+              placeholder="Ej. Ciencias de la Computación, Electrónica"
+              formControlName="domain"
+              [error]="backendErrors['domain'] || (infoForm.get('domain')?.touched && infoForm.get('domain')?.invalid ? 'El dominio debe tener al menos 3 caracteres.' : '')"
+            ></app-input>
+          </div>
+
+          <div [class]="theme.fieldGroup">
+            <app-textarea
+              id="description"
+              label="Descripción Institucional"
+              placeholder="Escribe el marco introductorio de la landing..."
+              formControlName="description"
+              [required]="true"
+              [error]="backendErrors['description'] || (infoForm.get('description')?.touched && infoForm.get('description')?.invalid ? 'La descripción debe tener al menos 10 caracteres.' : '')"
+            ></app-textarea>
+          </div>
+
+          <div [class]="theme.fieldGroup">
+            <app-textarea
+              id="general_objective"
+              label="Objetivo General del Proyecto"
+              placeholder="Escribe el macro objetivo..."
+              formControlName="general_objective"
+              [required]="true"
+              [error]="backendErrors['general_objective'] || (infoForm.get('general_objective')?.touched && infoForm.get('general_objective')?.invalid ? 'El objetivo general debe tener al menos 10 caracteres.' : '')"
+            ></app-textarea>
+          </div>
+
+        </div>
+
+        <div [class]="theme.column">
+
+          <div [class]="theme.imageArea">
+            <app-label
+              text="Imagen principal"
+              forId="informationImage"
+            ></app-label>
+
+            <input
+              #fileInput
+              id="informationImage"
+              type="file"
+              accept="image/*"
+              class="hidden"
+              (change)="onFileSelected($event)"
+            />
+
+            <div
+              [class]="imagePreviewUrl ? theme.fileUploadZone + ' ' + theme.fileUploadActive : theme.fileUploadZone + ' ' + theme.fileUploadIdle"
+              (click)="!imagePreviewUrl ? fileInput.click() : null"
+            >
+
+              <div
+                *ngIf="!imagePreviewUrl"
+                [class]="theme.uploadContent"
+              >
+                <div [class]="theme.uploadBadge">
+                  Seleccionar archivo
+                </div>
+
+                <p [class]="theme.uploadText">
+                  <span [class]="theme.uploadLink">Sube una imagen</span>
+                  para la información principal.
+                </p>
+
+                <p [class]="theme.uploadHelp">
+                  PNG, JPG o WEBP. Tamaño máximo: 5MB.
+                </p>
+              </div>
+
+              <div
+                *ngIf="imagePreviewUrl"
+                [class]="theme.previewContainer"
+                (click)="$event.stopPropagation()"
+              >
+                <img
+                  [src]="imagePreviewUrl"
+                  alt="Vista previa de la información"
+                  [class]="theme.previewImage"
+                />
+
+                <button
+                  type="button"
+                  [class]="theme.btnRemovePreview"
+                  (click)="removeImage()"
+                  aria-label="Eliminar imagen"
+                >
+                  Quitar
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div [class]="theme.footerActions">
+
+      <app-button
+        text="Cancelar"
+        purpose="cancel"
+        type="button"
+        [disabled]="isSubmitting"
+        (pressed)="handleClose()"
+      ></app-button>
+
+      <app-button
+        [text]="isSubmitting ? 'Guardando...' : infoToEdit ? 'Actualizar Información' : 'Guardar Información'"
+        purpose="save"
+        type="submit"
+        [disabled]="infoForm.invalid || isSubmitting"
+      ></app-button>
+
+    </div>
+
+  </form>
+</app-modal>

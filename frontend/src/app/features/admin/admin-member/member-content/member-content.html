@@ -1,0 +1,150 @@
+<section [class]="theme.container">
+
+  <div [class]="theme.headerSection">
+    <div [class]="theme.topBar">
+      <div [class]="theme.titleWrapper">
+        <h1 [class]="theme.title">Miembros del Equipo</h1>
+        <p [class]="theme.subtitle">
+          Administra el personal, investigadores y redes asignadas al proyecto REASONS.
+        </p>
+      </div>
+
+      <app-button
+        text="+ Agregar Miembro"
+        purpose="add"
+        (pressed)="openCreateModal()"
+      ></app-button>
+    </div>
+  </div>
+
+  <div class="mb-4 grid grid-cols-1 gap-3 md:grid-cols-[1fr_240px]">
+    
+    <input
+      type="text"
+      placeholder="Buscar por nombre, apellido, cargo o biografía..."
+      [value]="search()"
+      (input)="onSearchChange($any($event.target).value)"
+      class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-500"
+    />
+
+    <app-select
+      placeholder="Todos los estados"
+      [options]="statusOptions"
+      [selectedValue]="statusFilter()"
+      (valueChange)="onStatusChange($event)"
+    ></app-select>
+
+  </div>
+
+<app-table
+  [columns]="columns"
+  [data]="members()"
+  [isLoading]="isLoading()"
+  [currentPage]="currentPage()"
+  [totalPages]="totalPages()"
+  [totalItems]="totalItems()"
+  [startItemIndex]="startItemIndex()"
+  [endItemIndex]="endItemIndex()"
+  [showDefaultActions]="true"
+  editTitle="Editar miembro"
+  activateTitle="Activar miembro"
+  deactivateTitle="Desactivar miembro"
+  (editClicked)="openEditModal($event)"
+  (statusClicked)="toggleMemberStatus($event)"
+  (pageChanged)="onPageChange($event)"
+>
+  <ng-template #cellTmpl let-value let-row="row" let-col="col" let-index="index">
+    @switch (col.key) {
+
+      @case ('index') {
+        <span class="font-semibold text-slate-600">
+          {{ startItemIndex() + index }}
+        </span>
+      }
+
+      @case ('fullname') {
+        <div class="flex items-center gap-3">
+          <p class="font-semibold text-slate-800">
+            {{ row.name }} {{ row.lastname }}
+          </p>
+        </div>
+      }
+
+      @case ('email') {
+        <span class="line-clamp-2 max-w-[280px] text-slate-600 text-xs">
+          {{ row.email }}
+        </span>
+      }
+
+      @case ('position') {
+        <span class="text-slate-700 font-medium text-sm">
+          {{ row.position }}
+        </span>
+      }
+
+      @case ('orcid_link') {
+        <a
+          [href]="row.orcid_link"
+          target="_blank"
+          class="text-emerald-600 hover:underline text-xs inline-flex items-center gap-1"
+        >
+          <i class="fa-brands fa-orcid text-emerald-500 text-sm"></i>
+          Ver Perfil
+        </a>
+      }
+
+      @case ('networks') {
+        <div class="flex flex-wrap gap-1.5 max-w-[200px]">
+          @for (link of row.networkLinks; track link.id) {
+            <a
+              [href]="link.url_link"
+              target="_blank"
+              [title]="link.name_network"
+              class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600 transition-colors"
+            >
+              @switch (link.name_network.toLowerCase()) {
+                @case ('facebook') {
+                  <i class="fa-brands fa-facebook-f text-xs"></i>
+                }
+                @case ('linkedin') {
+                  <i class="fa-brands fa-linkedin-in text-xs"></i>
+                }
+                @case ('instagram') {
+                  <i class="fa-brands fa-instagram text-xs"></i>
+                }
+                @case ('telegram') {
+                  <i class="fa-brands fa-telegram text-xs"></i>
+                }
+                @default {
+                  <i class="fa-solid fa-link text-xs"></i>
+                }
+              }
+            </a>
+          } @empty {
+            <span class="text-slate-400 text-xs italic">
+              Ninguna
+            </span>
+          }
+        </div>
+      }
+
+      @case ('is_active') {
+        <span [class]="row.is_active ? theme.badgeActive : theme.badgeInactive">
+          {{ row.is_active ? 'Activo' : 'Inactivo' }}
+        </span>
+      }
+
+    }
+  </ng-template>
+</app-table>
+
+  @if (showMemberModal()) {
+    <app-member-form
+      [isOpen]="showMemberModal()"
+      [memberToEdit]="selectedMember()"
+      (close)="closeMemberModal()"
+      (savedSuccess)="onMemberSaved()"
+    />
+  }
+
+</section>

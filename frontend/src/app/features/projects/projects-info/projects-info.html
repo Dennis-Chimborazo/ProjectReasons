@@ -1,0 +1,88 @@
+<div [class]="theme.container">
+
+  @if (!isLoading() && projectData(); as project) {
+    <nav [class]="theme.topNav">
+      <button type="button" (click)="goBack()" [class]="theme.btnBack">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7 7-7"/>
+        </svg>
+        Volver a proyectos
+      </button>
+    </nav>
+
+    <div [class]="theme.layoutGrid">
+      
+      <main [class]="theme.mainContent">
+        <h1 [class]="theme.title">{{ project.title }}</h1>
+
+        <div [class]="theme.imageBox">
+          <img 
+            [src]="getProjectImage(project.url_image)" 
+            [alt]="project.title" 
+            [class]="theme.img"
+          />
+        </div>
+
+        <section [class]="theme.sectionBlock + ' ' + theme.blockDescription">
+          <h2 [class]="theme.sectionTitle">Descripción del Proyecto</h2>
+          <p [class]="theme.sectionText">{{ project.description }}</p>
+        </section>
+
+        <section [class]="theme.sectionBlock + ' ' + theme.blockObjetives">
+          <h2 [class]="theme.sectionTitle">
+            <svg class="w-5 h-5 text-[var(--color-primary)] inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Alcance y Objetivos
+          </h2>
+          <p [class]="theme.sectionText">{{ project.objetives }}</p>
+        </section>
+
+        <section [class]="theme.sectionBlock + ' ' + theme.blockResults">
+          <h2 [class]="theme.sectionTitle">
+            <svg class="w-5 h-5 text-[var(--color-secondary)] inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            Resultados e Impacto
+          </h2>
+          <p [class]="theme.sectionText">{{ project.results }}</p>
+        </section>
+      </main>
+
+      <aside>
+        <div [class]="theme.sidebarCard">
+          <h3 [class]="theme.sidebarTitle">Ficha Técnica</h3>
+          
+          <div [class]="theme.metaItem">
+            <span [class]="theme.metaLabel">Investigador Líder</span>
+            <p [class]="theme.metaValue">{{ project.members }}</p>
+          </div>
+
+          <div [class]="theme.metaItem">
+            <span [class]="theme.metaLabel">Fecha de Registro</span>
+            <p [class]="theme.metaValue">{{ project.createdAt | date:'mediumDate' }}</p>
+          </div>
+
+          <div [class]="theme.metaItem">
+            <span [class]="theme.metaLabel">Última Actualización</span>
+            <p [class]="theme.metaValue">{{ project.updatedAt | date:'mediumDate' }}</p>
+          </div>
+          
+          <div [class]="theme.metaItem">
+            <span [class]="theme.metaLabel">Estado de Ejecución</span>
+            <p class="text-xs font-bold text-[var(--color-success)] flex items-center gap-1.5 mt-1">
+              <span class="w-2 h-2 rounded-full bg-[var(--color-success)]"></span>
+              Activo / Publicado
+            </p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+  } @else if (isLoading()) {
+    <div [class]="theme.loadingBox">
+      <span [class]="theme.loadingSpinner">INICIALIZANDO LECTURA CIENTÍFICA...</span>
+    </div>
+  }
+</div>

@@ -1,0 +1,76 @@
+<section [class]="theme.page">
+  <div [class]="theme.card">
+
+    <div [class]="theme.logoBox">
+      <img 
+        src="/images/logo.webp" 
+        alt="Logo REASONS" 
+        [class]="theme.logo"
+      >
+    </div>
+
+    <h1 [class]="theme.title">
+      Iniciar sesión
+    </h1>
+
+    <p [class]="theme.subtitle">
+      Accede con tus credenciales institucionales para continuar en la plataforma.
+    </p>
+
+    <app-spam [visible]="!!formError">
+      {{ formError }}
+    </app-spam>
+
+    <form 
+      [class]="theme.form" 
+      (ngSubmit)="login()"
+      autocomplete="off"
+    >
+
+      <div [class]="theme.field">
+        <app-label 
+          text="Correo electrónico" 
+          forId="email" 
+          [required]="true" 
+        />
+
+        <app-input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="ejemplo@ejemplo.com"
+          [(ngModel)]="email"
+          [error]="emailError"
+        />
+      </div>
+
+      <div [class]="theme.field">
+        <app-label 
+          text="Contraseña" 
+          forId="password" 
+          [required]="true" 
+        />
+
+        <app-input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Ingrese su contraseña"
+          [(ngModel)]="password"
+          [error]="passwordError"
+        />
+      </div>
+
+      <div [class]="theme.actions">
+        <app-button 
+          [text]="loading ? 'Ingresando...' : 'Ingresar'"
+          type="submit"
+          variant="primary"
+          [fullWidth]="true"
+        />
+      </div>
+
+    </form>
+
+  </div>
+</section>

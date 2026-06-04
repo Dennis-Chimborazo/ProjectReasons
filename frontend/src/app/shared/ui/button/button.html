@@ -1,0 +1,12 @@
+<button
+  [type]="type"
+  [class]="buttonClass"
+  [disabled]="disabled"
+  (click)="onClick($event)"
+>
+  <ng-content />
+
+  @if (text) {
+    <span>{{ text }}</span>
+  }
+</button>

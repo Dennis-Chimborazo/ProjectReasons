@@ -1,0 +1,20 @@
+# Cache de Angular e IDEs
+.angular/
+.vscode/
+
+# Dependencias (Se regeneran con npm install)
+node_modules/
+
+# Archivos de configuración local y secretos (CRÍTICO)
+.env
+.env.local
+.env.*.local
+
+# Archivos de compilación y dist (por si acaso generas builds locales)
+dist/
+tmp/
+out/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

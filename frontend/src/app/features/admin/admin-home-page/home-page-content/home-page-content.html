@@ -1,0 +1,204 @@
+<section [class]="theme.container" class="space-y-12">
+
+  <div [class]="theme.headerSection" class="pb-4 border-b border-slate-100">
+    <h1 [class]="theme.title">Gestión de Página de Inicio</h1>
+    <p [class]="theme.subtitle">
+      Configura los bloques informativos de presentación, objetivos estratégicos y líneas fundamentales del proyecto.
+    </p>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm space-y-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-slate-800">1. Información de Presentación</h2>
+        <p class="text-xs text-slate-500">
+          Mapeo del Dominio, Resumen General y Objetivo Macroscópico.
+        </p>
+      </div>
+
+      <app-button 
+        *ngIf="!currentInformation()"
+        text="+ Configurar Presentación" 
+        purpose="add" 
+        (pressed)="openInfoModal(null)">
+      </app-button>
+    </div>
+
+    <app-table 
+      [columns]="infoColumns" 
+      [data]="infoDataArray()" 
+      [isLoading]="isLoading()"
+      [showDefaultActions]="true"
+      editTitle="Editar información"
+      activateTitle="Activar información"
+      deactivateTitle="Desactivar información"
+      (editClicked)="openInfoModal($event)"
+      (statusClicked)="toggleInfoStatus($event)"
+    >
+      <ng-template #cellTmpl let-value let-row="row" let-col="col">
+        @switch (col.key) {
+          @case ('domain') {
+            <span class="font-semibold text-slate-700 text-sm">
+              {{ row.domain }}
+            </span>
+          }
+
+          @case ('description') {
+            <p class="line-clamp-2 max-w-sm text-xs text-slate-600">
+              {{ row.description }}
+            </p>
+          }
+
+          @case ('general_objective') {
+            <p class="line-clamp-2 max-w-sm text-xs text-slate-600">
+              {{ row.general_objective }}
+            </p>
+          }
+
+          @case ('is_active') {
+            <span [class]="row.is_active ? theme.badgeActive : theme.badgeInactive">
+              {{ row.is_active ? 'Activo' : 'Inactivo' }}
+            </span>
+          }
+        }
+      </ng-template>
+    </app-table>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm space-y-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-slate-800">2. Objetivos Específicos</h2>
+        <p class="text-xs text-slate-500">
+          Hitos y metas operacionales internas ligadas a la gestión institucional.
+        </p>
+      </div>
+
+      <app-button 
+        [disabled]="!currentInformation()" 
+        text="+ Agregar Objetivo Específico" 
+        purpose="add" 
+        (pressed)="openObjectiveModal(null)">
+      </app-button>
+    </div>
+
+    <app-table
+      [columns]="objectiveColumns"
+      [data]="objectives()"
+      [isLoading]="isLoading()"
+      [showDefaultActions]="true"
+      editTitle="Editar objetivo"
+      activateTitle="Activar objetivo"
+      deactivateTitle="Desactivar objetivo"
+      (editClicked)="openObjectiveModal($event)"
+      (statusClicked)="toggleObjectiveStatus($event)"
+    >
+      <ng-template #cellTmpl let-value let-row="row" let-col="col" let-index="index">
+        @switch (col.key) {
+          @case ('index') {
+            <span class="font-bold text-slate-400 text-sm">
+              {{ index + 1 }}
+            </span>
+          }
+
+          @case ('description') {
+            <p class="text-xs text-slate-700 font-medium max-w-2xl">
+              {{ row.description }}
+            </p>
+          }
+
+          @case ('is_active') {
+            <span [class]="row.is_active ? theme.badgeActive : theme.badgeInactive">
+              {{ row.is_active ? 'Activo' : 'Inactivo' }}
+            </span>
+          }
+        }
+      </ng-template>
+    </app-table>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm space-y-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-slate-800">3. Líneas de Investigación</h2>
+        <p class="text-xs text-slate-500">
+          Ejes fundamentales en los cuales el grupo científico enfoca sus publicaciones y desarrollo.
+        </p>
+      </div>
+
+      <app-button 
+        [disabled]="!currentInformation()" 
+        text="+ Agregar Línea de Investigación" 
+        purpose="add" 
+        (pressed)="openLineModal(null)">
+      </app-button>
+    </div>
+
+    <app-table
+      [columns]="lineColumns"
+      [data]="researchLines()"
+      [isLoading]="isLoading()"
+      [showDefaultActions]="true"
+      editTitle="Editar línea"
+      activateTitle="Activar línea"
+      deactivateTitle="Desactivar línea"
+      (editClicked)="openLineModal($event)"
+      (statusClicked)="toggleLineStatus($event)"
+    >
+      <ng-template #cellTmpl let-value let-row="row" let-col="col" let-index="index">
+        @switch (col.key) {
+          @case ('index') {
+            <span class="font-bold text-slate-400 text-sm">
+              {{ index + 1 }}
+            </span>
+          }
+
+          @case ('title') {
+            <span class="font-semibold text-slate-800 text-sm block">
+              {{ row.title }}
+            </span>
+          }
+
+          @case ('description') {
+            <p class="text-xs text-slate-600 line-clamp-2 max-w-xl">
+              {{ row.description }}
+            </p>
+          }
+
+          @case ('is_active') {
+            <span [class]="row.is_active ? theme.badgeActive : theme.badgeInactive">
+              {{ row.is_active ? 'Activo' : 'Inactivo' }}
+            </span>
+          }
+        }
+      </ng-template>
+    </app-table>
+  </div>
+
+  <app-information-from
+    *ngIf="activeModal() === 'info'"
+    [isOpen]="activeModal() === 'info'"
+    [infoToEdit]="selectedInfo()"
+    (close)="closeModal()"
+    (savedSuccess)="refreshAllData()"
+  />
+
+  <app-specific-objective-from
+    *ngIf="activeModal() === 'objective'"
+    [isOpen]="activeModal() === 'objective'"
+    [informationId]="currentInformation()?.id"
+    [objectiveToEdit]="selectedObjective()"
+    (close)="closeModal()"
+    (savedSuccess)="refreshAllData()"
+  />
+
+  <app-research-lines-from
+    *ngIf="activeModal() === 'line'"
+    [isOpen]="activeModal() === 'line'"
+    [informationId]="currentInformation()?.id"
+    [lineToEdit]="selectedLine()"
+    (close)="closeModal()"
+    (savedSuccess)="refreshAllData()"
+  />
+
+</section>

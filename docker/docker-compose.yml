@@ -1,0 +1,16 @@
+services:
+  postgres_reasons:
+    image: postgres:16
+    container_name: postgres_reasons_db 
+    restart: always
+    environment:
+      POSTGRES_USER: reasons
+      POSTGRES_PASSWORD: reasons
+      POSTGRES_DB: DatabaseReasons
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_reasons_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_reasons_data:

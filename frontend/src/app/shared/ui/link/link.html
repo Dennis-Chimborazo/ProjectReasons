@@ -1,0 +1,19 @@
+@if (isRouterLink) {
+  <a
+    [routerLink]="routerLinkValue"
+    [class]="finalClass"
+    (click)="handleClick($event)"
+  >
+    {{ label }}
+    <ng-content></ng-content>
+  </a>
+} @else {
+  <a
+    [href]="href || 'javascript:void(0)'"
+    [class]="finalClass"
+    (click)="handleClick($event)"
+  >
+    {{ label }}
+    <ng-content></ng-content>
+  </a>
+}

@@ -1,0 +1,31 @@
+<div
+  *ngIf="isOpen"
+  [class]="theme.backdrop"
+  (click)="closeModal()"
+>
+  <div
+    [class]="modalClass"
+    (click)="stopProp($event)"
+  >
+
+    <header [class]="theme.header">
+      <h3 [class]="theme.title">
+        {{ title }}
+      </h3>
+
+  <button
+    type="button"
+    [class]="theme.closeButton + ' bg-red-600 text-white hover:bg-red-700'"
+    aria-label="Cerrar modal"
+    (click)="closeModal()"
+  >
+    <span class="block w-4 h-4 bg-white [mask:url('/icons/cancel.svg')_no-repeat_center/contain] [-webkit-mask:url('/icons/cancel.svg')_no-repeat_center/contain]"></span>
+  </button>
+</header>
+
+    <div [class]="theme.body">
+      <ng-content></ng-content>
+    </div>
+
+  </div>
+</div>

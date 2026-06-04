@@ -1,0 +1,69 @@
+<div [class]="theme.container">
+  
+  @if (!isLoading() && articleData(); as article) {
+    <nav [class]="theme.topBar">
+      <button type="button" (click)="goBack()" [class]="theme.btnBack">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Volver a la lista
+      </button>
+    </nav>
+
+    <article [class]="theme.contentWrapper">
+      
+      <header [class]="theme.headerBlock">
+        <h1 [class]="theme.title">{{ article.title }}</h1>
+        
+        <div [class]="theme.metaGrid">
+          <div [class]="theme.metaBox">
+            <span [class]="theme.metaLabel">Investigadores / Miembros</span>
+            <p [class]="theme.metaValue">{{ article.members }}</p>
+          </div>
+          <div [class]="theme.metaBox">
+            <span [class]="theme.metaLabel">Publicado el</span>
+            <p [class]="theme.metaValue">{{ article.createdAt | date:'longDate' }}</p>
+          </div>
+        </div>
+      </header>
+
+      <div [class]="theme.imageWrapper">
+        <img 
+          [src]="getArticleImage(article.url_image)" 
+          [alt]="article.title" 
+          [class]="theme.image"
+        />
+      </div>
+
+      <section [class]="theme.bodySection">
+        <h2 [class]="theme.sectionHeading">
+          <span [class]="theme.headingIndicator"></span>
+          Resumen
+        </h2>
+        <p [class]="theme.bodyText">
+          {{ article.summary }}
+        </p>
+      </section>
+
+      @if (article.appointment) {
+        <section [class]="theme.bodySection">
+          <h2 [class]="theme.sectionHeading">
+            <span [class]="theme.headingIndicator"></span>
+            Referencia de Publicación
+          </h2>
+          <div [class]="theme.appointmentBox">
+            <p [class]="theme.appointmentText">
+              {{ article.appointment }}
+            </p>
+          </div>
+        </section>
+      }
+
+    </article>
+
+  } @else if (isLoading()) {
+    <div [class]="theme.loadingContainer">
+      <span [class]="theme.loadingText">CARGANDO INVESTIGACIÓN...</span>
+    </div>
+  }
+</div>

@@ -1,0 +1,11 @@
+<app-modal [isOpen]="isOpen" [title]="objectiveToEdit ? 'Editar Objetivo Específico' : 'Registrar Objetivo Específico'" (close)="close.emit()">
+  <form [formGroup]="objectiveForm" (ngSubmit)="onSubmit()" [class]="theme.form">
+    <div [class]="theme.formBody" class="pt-2">
+      <app-textarea label="Descripción del Objetivo" placeholder="Define las metas operativas precisas..." formControlName="description"></app-textarea>
+    </div>
+    <div [class]="theme.footerActions">
+      <app-button text="Cancelar" purpose="cancel" (pressed)="close.emit()"></app-button>
+      <app-button [text]="isSubmitting ? 'Guardando...' : 'Guardar Objetivo'" purpose="save" type="submit" [disabled]="objectiveForm.invalid || isSubmitting"></app-button>
+    </div>
+  </form>
+</app-modal>

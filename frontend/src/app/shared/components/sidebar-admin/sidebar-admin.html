@@ -1,0 +1,75 @@
+<button
+  type="button"
+  [class]="theme.mobileTrigger"
+  (click)="toggleSidebar()"
+  aria-label="Menu de navegación"
+>
+  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    @if (!isOpen()) {
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+    } @else {
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+    }
+  </svg>
+</button>
+
+@if (isOpen()) {
+  <div 
+    [class]="theme.backdrop" 
+    (click)="closeSidebar()"
+  ></div>
+}
+
+<aside 
+  [class]="theme.aside"
+  [ngClass]="isOpen() ? 'translate-x-0' : '-translate-x-full'"
+>
+  <div>
+    <div [class]="theme.header">
+      <img
+        src="/images/logo.webp"
+        alt="Logo Panel de Administración"
+        [class]="theme.logo"
+      />
+    </div>
+
+    <nav [class]="theme.nav">
+      @for (item of menuItems; track item.label) {
+        <a
+          [routerLink]="item.route"
+          [routerLinkActive]="theme.linkActive"
+          [class]="theme.link"
+          (click)="closeSidebar()"
+        >
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+  </div>
+
+  @if (logoutItem) {
+    <footer [class]="theme.footer">
+      <button
+        type="button"
+        [class]="theme.logoutButton"
+        (click)="onLogout()"
+      >
+        <svg
+          class="w-5 h-5 mr-3 transition-transform group-hover:translate-x-1"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+          />
+        </svg>
+
+        <span>{{ logoutItem.label }}</span>
+      </button>
+    </footer>
+  }
+</aside>

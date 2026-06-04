@@ -1,0 +1,131 @@
+<app-modal
+  [isOpen]="isOpen"
+  title="Detalle y Gestión de Mensaje Informativo"
+  size="lg"
+  (close)="handleClose()"
+>
+  <div
+    *ngIf="messageToReview"
+    class="flex flex-col gap-5 px-6 py-5"
+  >
+
+    <section class="grid grid-cols-1 gap-4 rounded-2xl border border-slate-100 bg-slate-50/80 p-4 sm:grid-cols-2">
+      <div class="min-w-0">
+        <span class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          Remitente
+        </span>
+
+        <p class="truncate text-sm font-semibold text-slate-800">
+          {{ messageToReview.name }}
+        </p>
+      </div>
+
+      <div class="min-w-0">
+        <span class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          Correo de Contacto
+        </span>
+
+        <a
+          [href]="'mailto:' + messageToReview.email"
+          class="block truncate text-sm font-medium text-emerald-600 hover:underline"
+        >
+          {{ messageToReview.email }}
+        </a>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+      <span class="mb-2 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+        Mensaje Recibido
+      </span>
+
+      <p class="max-h-40 overflow-y-auto whitespace-pre-line rounded-xl bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700">
+        {{ messageToReview.messages }}
+      </p>
+    </section>
+
+    @if (isReadOnly) {
+      <section class="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4 shadow-sm">
+        <div class="mb-3 flex items-center justify-between gap-3">
+          <div>
+            <span class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-emerald-600">
+              Estado de Atención
+            </span>
+
+            <p class="text-sm font-bold text-emerald-700">
+              Respondido
+            </p>
+          </div>
+
+          <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
+            Gestión finalizada
+          </span>
+        </div>
+
+        <div>
+          <span class="mb-2 block text-[10px] font-bold uppercase tracking-wider text-emerald-600">
+            Respuesta registrada
+          </span>
+
+          <p class="max-h-48 overflow-y-auto whitespace-pre-line rounded-xl bg-white px-4 py-3 text-sm leading-relaxed text-slate-700">
+            {{ messageToReview.response || 'No se registró una respuesta.' }}
+          </p>
+        </div>
+      </section>
+    } @else {
+      <form
+        *ngIf="contactForm"
+        [formGroup]="contactForm"
+        (ngSubmit)="onSubmit()"
+        class="flex flex-col gap-5"
+      >
+
+        <section class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+          <div class="flex flex-col gap-2">
+            <app-label
+              text="Cambiar Estado de Atención"
+              forId="status"
+              [required]="true"
+            ></app-label>
+
+            <app-select
+              placeholder="Selecciona el estado"
+              [options]="statusOptions"
+              [selectedValue]="contactForm.get('status')?.value"
+              (valueChange)="onStatusChange($event)"
+            ></app-select>
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+          <app-textarea
+            id="response"
+            label="Bitácora de Respuesta / Hito de Retroalimentación"
+            placeholder="Escribe detalles del correo enviado, solución acordada o comentarios internos de atención..."
+            formControlName="response"
+            [required]="contactForm.get('status')?.value === 'respondido'"
+            [error]="getResponseError()"
+          ></app-textarea>
+        </section>
+
+        <div class="sticky bottom-0 -mx-6 -mb-5 flex justify-end gap-3 border-t border-slate-100 bg-white px-6 py-4">
+          <app-button
+            text="Cerrar Vista"
+            purpose="cancel"
+            [disabled]="isSubmitting"
+            (pressed)="handleClose()"
+          ></app-button>
+
+          <app-button
+            [text]="isSubmitting ? 'Guardando...' : 'Guardar Gestión'"
+            purpose="save"
+            type="submit"
+            [disabled]="contactForm.invalid || isSubmitting"
+          ></app-button>
+        </div>
+
+      </form>
+    }
+
+  </div>
+</app-modal>
